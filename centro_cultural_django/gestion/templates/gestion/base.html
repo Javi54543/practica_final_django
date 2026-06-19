@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Centro Cultural</title>
+    <link rel="stylesheet" href="{% static 'gestion/styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1>Centro Cultural Municipal</h1>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'actividad_list' %}">Actividades</a>
+            <a href="{% url 'usuario_list' %}">Usuarios</a>
+            <a href="{% url 'monitor_list' %}">Monitores</a>
+            <a href="{% url 'sala_list' %}">Salas</a>
+        </nav>
+    </header>
+    <main>
+        {% if messages %}
+            <section class="mensajes">
+                {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+            </section>
+        {% endif %}
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>

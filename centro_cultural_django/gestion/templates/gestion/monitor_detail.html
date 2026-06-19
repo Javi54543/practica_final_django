@@ -1,0 +1,6 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<h2>{{ monitor.nombre }}</h2><p><strong>Especialización:</strong> {{ monitor.especializacion }}</p><p><strong>Número de actividades:</strong> {{ monitor.numero_actividades_asignadas }}</p>
+<h3>Actividades asignadas</h3><ul>{% for actividad in monitor.actividades.all %}<li>{{ actividad.nombre }}</li>{% empty %}<li>No tiene actividades asignadas.</li>{% endfor %}</ul>
+<a class="boton" href="{% url 'monitor_update' monitor.pk %}">Editar</a> <a class="boton peligro-link" href="{% url 'monitor_delete' monitor.pk %}">Eliminar</a>
+{% endblock %}

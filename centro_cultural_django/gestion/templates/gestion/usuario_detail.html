@@ -1,0 +1,7 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<h2>{{ usuario.nombre }}</h2>
+<p><strong>Edad:</strong> {{ usuario.edad }}</p><p><strong>Email:</strong> {{ usuario.email }}</p><p><strong>Teléfono:</strong> {{ usuario.telefono }}</p>
+<h3>Actividades inscritas</h3><ul>{% for actividad in usuario.actividades.all %}<li>{{ actividad.nombre }}</li>{% empty %}<li>No está inscrito en ninguna actividad.</li>{% endfor %}</ul>
+<a class="boton" href="{% url 'usuario_update' usuario.pk %}">Editar</a> <a class="boton peligro-link" href="{% url 'usuario_delete' usuario.pk %}">Eliminar</a>
+{% endblock %}

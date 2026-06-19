@@ -1,0 +1,15 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<div class="cabecera-listado"><h2>Actividades</h2><a class="boton" href="{% url 'actividad_create' %}">Nueva actividad</a></div>
+<form method="get" class="filtros">
+    <select name="tipo"><option value="">Todos los tipos</option>{% for valor, texto in tipos %}<option value="{{ valor }}">{{ texto }}</option>{% endfor %}</select>
+    <select name="monitor"><option value="">Todos los monitores</option>{% for monitor in monitores %}<option value="{{ monitor.id }}">{{ monitor.nombre }}</option>{% endfor %}</select>
+    <button type="submit">Filtrar</button>
+    <a href="{% url 'actividad_list' %}">Limpiar</a>
+</form>
+<table><thead><tr><th>Nombre</th><th>Tipo</th><th>Horario</th><th>Monitor</th><th>Sala</th><th>Acciones</th></tr></thead><tbody>
+{% for actividad in actividades %}
+    <tr><td>{{ actividad.nombre }}</td><td>{{ actividad.get_tipo_display }}</td><td>{{ actividad.horario }}</td><td>{{ actividad.monitor.nombre }}</td><td>{{ actividad.sala_principal.nombre }}</td><td><a href="{% url 'actividad_detail' actividad.pk %}">Ver</a></td></tr>
+{% empty %}<tr><td colspan="6">No hay actividades registradas.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

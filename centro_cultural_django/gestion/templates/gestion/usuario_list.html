@@ -1,0 +1,8 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<div class="cabecera-listado"><h2>Usuarios inscritos</h2><a class="boton" href="{% url 'usuario_create' %}">Nuevo usuario</a></div>
+<form method="get" class="filtros"><select name="actividad"><option value="">Todas las actividades</option>{% for actividad in actividades %}<option value="{{ actividad.id }}">{{ actividad.nombre }}</option>{% endfor %}</select><button>Filtrar</button></form>
+<table><thead><tr><th>Nombre</th><th>Edad</th><th>Email</th><th>Teléfono</th><th>Acciones</th></tr></thead><tbody>
+{% for usuario in usuarios %}<tr><td>{{ usuario.nombre }}</td><td>{{ usuario.edad }}</td><td>{{ usuario.email }}</td><td>{{ usuario.telefono }}</td><td><a href="{% url 'usuario_detail' usuario.pk %}">Ver</a></td></tr>{% empty %}<tr><td colspan="5">No hay usuarios.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

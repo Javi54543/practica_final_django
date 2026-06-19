@@ -1,0 +1,6 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<div class="cabecera-listado"><h2>Monitores</h2><a class="boton" href="{% url 'monitor_create' %}">Nuevo monitor</a></div>
+<table><thead><tr><th>Nombre</th><th>Especialización</th><th>Actividades</th><th>Acciones</th></tr></thead><tbody>
+{% for monitor in monitores %}<tr><td>{{ monitor.nombre }}</td><td>{{ monitor.especializacion }}</td><td>{{ monitor.numero_actividades_asignadas }}</td><td><a href="{% url 'monitor_detail' monitor.pk %}">Ver</a></td></tr>{% empty %}<tr><td colspan="4">No hay monitores.</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

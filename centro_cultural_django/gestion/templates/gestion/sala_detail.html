@@ -1,0 +1,6 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<h2>{{ sala.nombre }}</h2><p><strong>Capacidad:</strong> {{ sala.capacidad }}</p><p><strong>Ubicación:</strong> {{ sala.ubicacion }}</p><p><strong>Responsable:</strong> {{ sala.responsable|default:'Sin responsable' }}</p>
+<h3>Actividades como sala principal</h3><ul>{% for actividad in sala.actividades_principales.all %}<li>{{ actividad.nombre }}</li>{% empty %}<li>No tiene actividades principales.</li>{% endfor %}</ul>
+<a class="boton" href="{% url 'sala_update' sala.pk %}">Editar</a> <a class="boton peligro-link" href="{% url 'sala_delete' sala.pk %}">Eliminar</a>
+{% endblock %}

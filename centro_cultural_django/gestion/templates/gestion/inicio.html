@@ -1,0 +1,13 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<section class="hero">
+    <h2>Gestión de actividades, salas, usuarios y monitores</h2>
+    <p>Aplicación Django para digitalizar la gestión interna de un centro cultural municipal.</p>
+</section>
+<section class="grid-resumen">
+    <article><strong>{{ total_actividades }}</strong><span>Actividades</span></article>
+    <article><strong>{{ total_usuarios }}</strong><span>Usuarios</span></article>
+    <article><strong>{{ total_monitores }}</strong><span>Monitores</span></article>
+    <article><strong>{{ total_salas }}</strong><span>Salas</span></article>
+</section>
+{% endblock %}

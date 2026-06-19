@@ -1,0 +1,17 @@
+{% extends 'gestion/base.html' %}
+{% block contenido %}
+<h2>{{ actividad.nombre }}</h2>
+<p><strong>Tipo:</strong> {{ actividad.get_tipo_display }}</p>
+<p><strong>Horario:</strong> {{ actividad.horario }}</p>
+<p><strong>Descripción:</strong> {{ actividad.descripcion }}</p>
+<p><strong>Duración:</strong> {{ actividad.duracion }} minutos</p>
+<p><strong>Plazas:</strong> {{ actividad.plazas_ocupadas }}/{{ actividad.plazas_disponibles }}</p>
+<p><strong>Monitor:</strong> {{ actividad.monitor.nombre }}</p>
+<p><strong>Sala principal:</strong> {{ actividad.sala_principal.nombre }}</p>
+<p><strong>Salas secundarias:</strong> {% for sala in actividad.salas_secundarias.all %}{{ sala.nombre }}{% if not forloop.last %}, {% endif %}{% empty %}No tiene{% endfor %}</p>
+<div class="acciones">
+    <a class="boton" href="{% url 'inscripciones_list' actividad.pk %}">Ver inscripciones</a>
+    <a class="boton" href="{% url 'actividad_update' actividad.pk %}">Editar</a>
+    <a class="boton peligro-link" href="{% url 'actividad_delete' actividad.pk %}">Eliminar</a>
+</div>
+{% endblock %}
